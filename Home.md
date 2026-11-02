@@ -1,10 +1,10 @@
 # Study Planner — Living Report
 * **Course:** Software Development Methodologies (L1, Group 3)
 * **Team Members & Roles:**
-  * Arda — Project Manager
+  * Arda — Scrum Master / Product Owner (repo & CI admin)
   * Ali — Backend Developer
-  * Baiastan — Frontend Developer
-  * Bohdan — UI Designer
+  * Bayastan — Frontend Developer
+  * Bohdan — UI Designer + HTML/CSS implementation
 
 ---
 
@@ -30,8 +30,8 @@
 ---
 
 ## 3. Architecture & Technology Stack
-* **UI/UX Design:** Wireframes and interface prototypes (Managed by Bohdan).
-* **Frontend:** Responsive web interface implementation (Managed by Baiastan).
+* **UI/UX Design:** UI design + HTML/CSS implementation, committed to the repo (Managed by Bohdan).
+* **Method:** Scrum with XP practices (Scrum roles/events + small increments, pair work, CI on every push).* **Frontend:** Responsive web interface implementation (Managed by Baiastan).
 * **Backend:** Java Spring Boot, Spring Data JPA, Maven (Managed by Ali).
 * **Project Management & CI/CD:** GitHub Projects board, Git workflows, and GitHub Actions (Managed by Arda).
 
