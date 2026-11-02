@@ -1,15 +1,15 @@
 # Study Planner — Living Report
-* **Course:** Software Development Methodologies (L1, Group 3)[cite: 1]
+* **Course:** Software Development Methodologies (L1, Group 3)
 * **Team Members & Roles:**
-  * Arda — Project Manager[cite: 1]
-  * Ali — Backend Developer[cite: 1]
-  * Baiastan — Frontend Developer[cite: 1]
-  * Bohdan — UI Designer[cite: 1]
+  * Arda — Project Manager
+  * Ali — Backend Developer
+  * Baiastan — Frontend Developer
+  * Bohdan — UI Designer
 
 ---
 
 ## 1. Product Goal, Target Users & Scope
-* **Product Goal:** A web application where university students enter their exam dates and the system generates an automatic day-by-day study plan with countdown and warnings[cite: 1].
+* **Product Goal:** A web application where university students enter their exam dates and the system generates an automatic day-by-day study plan with countdown and warnings.
 * **Target Users:** University students managing multiple academic modules, exams, and tight revision deadlines.
 * **Scope:** 
   * *In-Scope:* Exam schedule inputs, core algorithm for day-by-day study plan generation, countdown timers, warning indicators, and backend REST API integration.
@@ -44,5 +44,5 @@
 ---
 
 ## 5. Sprint 0 Review & Retrospective
-* **Sprint 0 Review:** Established foundational project setup, assigned specialized team roles, and crystallized the application's core objective (automated study plans with countdowns and warnings)[cite: 1].
+* **Sprint 0 Review:** Established foundational project setup, assigned specialized team roles, and crystallized the application's core objective (automated study plans with countdowns and warnings).
 * **Retrospective Action:** Optimize task allocation workflows between UI design and frontend coding for upcoming sprint cycles.
