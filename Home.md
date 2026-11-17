@@ -46,3 +46,30 @@
 ## 5. Sprint 0 Review & Retrospective
 * **Sprint 0 Review:** Established foundational project setup, assigned specialized team roles, and crystallized the application's core objective (automated study plans with countdowns and warnings).
 * **Retrospective Action:** Optimize task allocation workflows between UI design and frontend coding for upcoming sprint cycles.
+---
+
+## 6. XP Practice Log (Sprint 1)
+* **Test-first (red-green-refactor):** PlanService — issue #10, PR #21, written as three separate commits: failing test -> minimal code -> refactor. It caught the empty-plan case before the code existed.
+* **Pair programming:** plan UI (Bayastan + Bohdan) — PR #22 + fix #23; countdown badge (Arda, reviewed by Ali/Bayastan) — PR #17 + #18.
+* **Continuous integration:** GitHub Actions build + test on every push and PR; green on main throughout.
+* **Collective ownership / cross-review:** backend PRs reviewed by frontend members and vice versa.
+* **What we learned:** writing the failing test first changed the design of `PlanService` (empty case handled explicitly) and reviews caught two integration breaks before merge (missing plan markup, missing endpoint).
+
+---
+
+## 7. Domain Glossary (Sprint 2)
+| Term | Definition | Counter-example |
+|---|---|---|
+| Exam | A student's scheduled test; entity (id survives edits) | A course grade is not an Exam |
+| Study Block | One day's preparation unit for an exam; value object (date + subject + task + status) | The whole plan is not a block |
+| Study Plan | Ordered set of study blocks from today to the last exam | A calendar of exams is not a plan |
+| Final Revision | Label on the last generated block before the exam day (team decision 2026-11-14: the exam day itself is not a study block) | "Study — Math" on a normal day |
+| Done | A block the student completed; persists across reloads | A hidden block is not done |
+| Postpone | Move an unfinished block to a later date; never past its exam date | Deleting is not postponing |
+| Nearest Exam | The exam with the smallest future date; drives priority and countdown | The hardest subject |
+| Countdown | Whole days from today to the nearest exam; never negative | Time remaining in hours |
+| Warning | Countdown state when 2 days or fewer remain (text + icon) | Any reminder |
+| Invariant | A rule that must always hold: a block is never postponed past its exam date | A style preference |
+
+**Entity vs value object:** Exam = entity (identity, editable); StudyBlock = value object (defined by its values).
+**Boundaries:** one deployable application with a module boundary between exam management and study planning; no separate services — see the architecture decision record (Lab 08/09).
