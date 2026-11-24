@@ -73,3 +73,53 @@
 
 **Entity vs value object:** Exam = entity (identity, editable); StudyBlock = value object (defined by its values).
 **Boundaries:** one deployable application with a module boundary between exam management and study planning; no separate services — see the architecture decision record (Lab 08/09).
+
+---
+
+## 8. Bounded Contexts & Integration Decision (Sprint 2, Lab 08)
+**Candidate contexts (conceptual modules, one deployable):**
+```
+[Exam Management]                     [Study Planning]
+ Exam (entity): subject,              StudyBlock (value object): date,
+ date, time                           subject, task, status, postponedTo,
+ ExamService, ExamRepository          examDate, examTime
+        |                                   ^
+        |  reads exams (sync call)          |
+        +--------> PlanService <------------+  BlockService (invariant:
+                  (generates/upserts         never postpone past examDate)
+                   blocks)                   StudyBlockRepository
+```
+**Ownership & translation:** Exam Management owns Exam; Study Planning owns
+StudyBlock. PlanService reads exams through ExamService and translates Exam
+into local StudyBlock terms (subject/date/time -> task text + examTime) —
+the DTO is the only thing crossing the boundary.
+
+**Integration decision (with alternative and consequence):**
+- **Chosen:** in-process synchronous call PlanService -> ExamService, shared
+  H2 database, Spring modules (not services).
+- **Alternative rejected:** separate microservice / message queue per context.
+- **Reason:** 4-person student team, one semester, no independent deployment
+  or scaling need; a queue would add retries/duplicates/ordering work with no
+  benefit (Lecture 08: sync is safer for a small project).
+- **Consequence:** simpler transactions and tests now; extracting a real
+  service later needs a contract around StudyBlockDto.
+- **Failure handling:** validation errors surface as 400 with a message
+  (GlobalExceptionHandler); no silent failures; the postponement invariant is
+  enforced in BlockService and protected by tests.
+
+---
+
+## 9. XP Practice Log (Sprint 2)
+- **Test-first:** invariant "a block is never postponed past its exam date" —
+  BlockServiceTest written first as the red commit (c134d6d, Arda), minimal
+  code green (7489d05, Ali), refactor (7460d43, Arda), follow-up upsert + id
+  (00a4964, Ali). PR #29.
+- **Pair programming:** Arda + Ali on #25 via same-branch commits.
+- **CI:** green on every push; one process note logged honestly: the
+  follow-up commit was merged the same day without a second review round.
+- **Review queue observation (dated):** #29 sat blocked on the code owner
+  ~48h (see escalation comments) — improvement action from Sprint 1 was
+  partly met (team reviews fast, author-side delay); to be discussed at
+  Sprint 2 retrospective.
+- **Learned:** writing the failing test first exposed that plan rows had no
+  identity (no id) — the DTO/persistence follow-up came from that test.
