@@ -123,3 +123,25 @@ the DTO is the only thing crossing the boundary.
   Sprint 2 retrospective.
 - **Learned:** writing the failing test first exposed that plan rows had no
   identity (no id) — the DTO/persistence follow-up came from that test.
+
+---
+
+## 10. Sprint 2 Summary (closed 2026-11-25)
+**Goal:** "A student can correct their exams and manage their study blocks." — met.
+| Item | Owner | Evidence |
+|---|---|---|
+| #25 StudyBlock persistence + invariant | Ali (+Arda pair) | PR #29 (red->green->refactor + follow-up), CI green |
+| #26 done checkbox + postpone UI | Bayastan | PR #30 |
+| #27 exam Edit button (uses PUT) | Bayastan | PR #32 |
+| #28 time in plan + focus + postponed label | Bohdan | PR #31 |
+| Quality scenario guard | Arda | PR #33 (50 exams < 300 ms, worst of 5) |
+
+**Feedback loop closed:** the two top items came from the Sprint 1 peer
+usability walkthrough (issue #9, 2026-11-14): missing Edit button and exam
+time not shown in the plan — both delivered and demoable now.
+**Definition of Done:** every item merged via reviewed PR with green CI; two
+process notes logged honestly on #29 and #31 (one same-day merge without a
+second review round; one merge with a single approval).
+**Sprint 1 improvement check:** team-side reviews stayed <24h; one 48h
+author-side delay (blocker comments on #29) — to be discussed at the
+Sprint 2 retrospective (Lab 10).
